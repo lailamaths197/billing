@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+     <nav class="bg-white border-b border-gray-200">
+        <div class="max-w-9xl px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                
+                <!-- Left Side: Title & Desktop Menu -->
+                <div class="flex items-center space-x-10">
+                    <img src="Assets/images/logo.jpg" alt="Logo" class="h-15 w-30 rounded-full">
+                    <!-- Desktop Links -->
+                    <div class="hidden md:flex space-x-8 text-xl font-semibold text-gray-500">
+                        <a href="index.html" class="hover:text-blue-600 transition-colors">Dashboard</a>
+                        <a href="billing.html" class="hover:text-blue-600 transition-colors">Billing</a>
+                        <a href="invoices.html" class="hover:text-blue-600 transition-colors">Invoices</a>
+                        <!-- Active State -->
+                        <div class="relative">
+                            <a href="customers.html" class="text-blue-600">customers</a>
+                            <div class="absolute -bottom-[22px] left-0 w-full h-0.5 bg-blue-600"></div>
+                        </div>
+                        
+                         
+                        
+                        <a href="reports.html" class="hover:text-blue-600 transition-colors">Reports</a>
+                       
+                    </div>
+                </div>
+
+                
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-900 p-2 rounded-md hover:bg-gray-100 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Links (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-3 shadow-lg">
+             <a href="index.html" class="block text-gray-600 hover:text-blue-600 font-medium">Dashboard</a>
+             <a href="billing.html" class="block text-gray-600 hover:text-blue-600 font-medium">Billing</a>
+              <a href="invoices.html" class="block text-gray-600 hover:text-blue-600 font-medium">Invoices</a>
+            <a href="customers.html" class="block text-blue-600 font-bold">Customers</a>
+           
+            
+           
+            <a href="reports.html" class="block text-gray-600 hover:text-blue-600 font-medium">Reports</a>
+        </div>
+    </nav>
+     <!-- Main Workspace Container -->
+    <main class="max-w-[1300px] mx-auto bg-white border border-[#e2e8f0] rounded-xl p-7 shadow-sm mt-10">
+        
+        <!-- Header Controls (Title on left, Search in middle, Metrics on right) -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-[#f1f5f9] pb-6 mb-6 gap-4">
+            <div>
+                <h2 class="text-lg font-bold text-[#1e293b] tracking-tight">Customer Ledger History</h2>
+            </div>
+            
+            <!-- Global Search Field Centered on Top -->
+            <div class="flex-1 max-w-md w-full md:mx-8">
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </span>
+                    <input type="text" id="customerSearch" placeholder="Search Customer Name or Mobile..." class="w-full pl-9 pr-4 py-2 border border-[#cbd5e1] rounded-md text-sm bg-white focus:outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-all placeholder-slate-400">
+                </div>
+            </div>
+            
+            <!-- Live Matrix Counters Block -->
+            <div class="flex gap-12 whitespace-nowrap">
+                <div>
+                    <div class="text-[10px] uppercase text-[#94a3b8] font-bold tracking-wider mb-0.5">Total Unique Customers</div>
+                    <div id="totalCustomersCount" class="text-base font-bold text-[#1e293b]">0 Records</div>
+                </div>
+                <div>
+                    <div class="text-[10px] uppercase text-[#94a3b8] font-bold tracking-wider mb-0.5">Total Value Tracked</div>
+                    <div id="totalValueTracked" class="text-base font-bold text-[#16a34a]">₹0.00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Grid Bar -->
+        <div class="flex justify-end mb-5">
+            <button id="openAddCustomerBtn" class="bg-[#2563eb] hover:bg-[#1d4ed8] text-white px-5 py-2 rounded-md font-medium text-xs flex items-center gap-2 shadow-sm transition-colors uppercase tracking-wider">
+                <i class="fa-solid fa-plus"></i> Add New Customer
+            </button>
+        </div>
+
+        <!-- Interactive Data Table Interface -->
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-[#edf2f7]">
+                        <th class="bg-white text-[#64748b] text-xs font-bold uppercase p-4 tracking-wider">Customer Info</th>
+                        <th class="bg-white text-[#64748b] text-xs font-bold uppercase p-4 tracking-wider">Classification</th>
+                        <th class="bg-white text-[#64748b] text-xs font-bold uppercase p-4 tracking-wider">Items Qty</th>
+                        <th class="bg-white text-[#64748b] text-xs font-bold uppercase p-4 tracking-wider">Loyalty Points</th>
+                        <th class="bg-white text-[#64748b] text-xs font-bold uppercase p-4 tracking-wider">Grand Total</th>
+                        <th class="bg-white text-[#64748b] text-xs font-bold uppercase p-4 tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="customerTableBody" class="divide-y divide-[#f1f5f9]">
+                    <!-- Target for JavaScript table element injections -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Modal Create Dialog Component -->
+    <div id="addCustomerModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] flex justify-center items-center z-50 opacity-0 pointer-events-none transition-opacity duration-200">
+        <div class="bg-white w-full max-w-md rounded-xl shadow-xl transform scale-95 transition-transform duration-200 overflow-hidden">
+            <div class="px-6 py-4 bg-[#f8fafc] border-b border-[#e2e8f0] flex justify-between items-center">
+                <h3 class="text-base font-semibold text-[#1e293b]">Add New Customer Account</h3>
+                <button id="closeModalBtn" class="text-2xl text-[#94a3b8] hover:text-[#64748b] font-light">&times;</button>
+            </div>
+            
+            <form id="addCustomerForm">
+                <div class="p-6 space-y-5">
+                    <div>
+                        <label for="custName" class="block text-xs font-semibold text-[#475569] uppercase mb-1.5 tracking-wide">Customer Full Name *</label>
+                        <input type="text" id="custName" required placeholder="e.g. Vikram Singh" class="w-full px-3 py-2 border border-[#cbd5e1] rounded-md text-sm text-[#1e293b] focus:outline-none focus:border-[#2563eb] transition-all">
+                    </div>
+                    <div>
+                        <label for="custPhone" class="block text-xs font-semibold text-[#475569] uppercase mb-1.5 tracking-wide">Mobile Contact Number</label>
+                        <input type="tel" id="custPhone" placeholder="e.g. 9988776655" class="w-full px-3 py-2 border border-[#cbd5e1] rounded-md text-sm text-[#1e293b] focus:outline-none focus:border-[#2563eb] transition-all">
+                    </div>
+                    <div>
+                        <label for="custType" class="block text-xs font-semibold text-[#475569] uppercase mb-1.5 tracking-wide">Customer Membership Type</label>
+                        <select id="custType" class="w-full px-3 py-2 border border-[#cbd5e1] rounded-md text-sm text-[#1e293b] bg-white focus:outline-none focus:border-[#2563eb]">
+                            <option value="Regular">Regular Customer</option>
+                            <option value="VIP">VIP Client</option>
+                            <option value="Walk-in">One-time Walk-in</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="px-6 py-4 bg-[#f8fafc] border-t border-[#e2e8f0] flex justify-end gap-3">
+                    <button type="button" id="cancelModalBtn" class="bg-white border border-[#cbd5e1] text-[#475569] hover:bg-[#f1f5f9] px-4 py-2 rounded-md font-medium text-xs transition-colors uppercase tracking-wider">Cancel</button>
+                    <button type="submit" class="bg-[#2563eb] hover:bg-[#1d4ed8] text-white px-5 py-2 rounded-md font-medium text-xs shadow-sm transition-colors uppercase tracking-wider">Save Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+<script src="assets/js/customers.js"></script>
+
+</body>
+</html>

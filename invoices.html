@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Invoices</title>
+    <!-- Tailwind CSS Engine -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+     <!-- JsBarcode Engine -->
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.12.3/dist/barcodes/JsBarcode.code128.min.js"></script>
+    <!-- jsPDF Engine (Replaced html2pdf for full local file execution support) -->
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <!-- Html5Qrcode Library CDN for Camera Barcode Scanning -->
+    <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/dist/html5-qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/quagga@0.12.1/dist/quagga.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <style>
+        /* Print Overrides: Formats a clean thermal receipt profile during print tasks */
+        @media print {
+            body * { visibility: hidden; }
+            #receiptPrintArea, #receiptPrintArea * { visibility: visible; }
+            #receiptPrintArea {
+                position: absolute; left: 0; top: 0; width: 100%;
+                color: #000000; background-color: #ffffff; padding: 5mm;
+                font-family: monospace;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+     <nav class="bg-white border-b border-gray-200">
+        <div class="max-w-9xl px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                
+                <!-- Left Side: Title & Desktop Menu -->
+                <div class="flex items-center space-x-10">
+                    <img src="Assets/images/logo.jpg" alt="Logo" class="h-15 w-30 rounded-full">
+                    <!-- Desktop Links -->
+                    <div class="hidden md:flex space-x-8 text-xl font-semibold text-gray-500">
+                        <a href="index.html" class="hover:text-blue-600 transition-colors">Dashboard</a>
+                        <a href="billing.html" class="hover:text-blue-600 transition-colors">Billing</a>
+                        <!-- Active State -->
+                        <div class="relative">
+                            <a href="invoices.html" class="text-blue-600">invoices</a>
+                            <div class="absolute -bottom-[22px] left-0 w-full h-0.5 bg-blue-600"></div>
+                        </div>
+                        
+                         
+                        <a href="customers.html" class="hover:text-blue-600 transition-colors">Customers</a>
+                        <a href="reports.html" class="hover:text-blue-600 transition-colors">Reports</a>
+                       
+                    </div>
+                </div>
+
+                
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-900 p-2 rounded-md hover:bg-gray-100 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Links (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-3 shadow-lg">
+             <a href="index.html" class="block text-gray-600 hover:text-blue-600 font-medium">Dashboard</a>
+             <a href="billing.html" class="block text-gray-600 hover:text-blue-600 font-medium">Billing</a>
+            <a href="invoices.html" class="block text-blue-600 font-bold">Invoices</a>
+           
+            
+            <a href="customers.html" class="block text-gray-600 hover:text-blue-600 font-medium">Customers</a>
+            <a href="reports.html" class="block text-gray-600 hover:text-blue-600 font-medium">Reports</a>
+        </div>
+    </nav>
+
+    <!-- Main Analytics & Logs Grid -->
+    <main class="max-w-7xl mx-auto p-4 md:p-6 space-y-6 no-print">
+        
+        <!-- Filter Controls Utility Box -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <h1 class="text-xl font-bold text-gray-800 mb-4">Invoice Ledger History</h1>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Search Record</label>
+                    <input type="text" id="searchQuery" oninput="filterInvoicesLedger()" placeholder="Search Invoice ID, Name or Mobile..."
+                           class="w-full bg-gray-50 border border-gray-300 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Total Bills Tracked</label>
+                    <div id="statTotalInvoices" class="text-xl font-bold text-gray-900 mt-1">0 Invoices</div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Total Accumulated Revenue</label>
+                    <div id="statTotalRevenue" class="text-xl font-bold text-emerald-600 mt-1">₹0.00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Master Data Records Table -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200 text-sm text-left">
+                    <thead class="bg-gray-50 text-xs uppercase font-semibold text-gray-700 tracking-wider">
+                        <tr>
+                            <th class="px-6 py-4">Invoice ID</th>
+                            <th class="px-6 py-4">Date &amp; Time</th>
+                            <th class="px-6 py-4">Customer Info</th>
+                            <th class="px-6 py-4 text-center">Items Qty</th>
+                            <th class="px-6 py-4 text-right">Grand Total</th>
+                            <th class="px-6 py-4 text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoiceLedgerBody" class="divide-y divide-gray-200 text-gray-600 bg-white">
+                        <tr>
+                            <td colspan="6" class="px-6 py-16 text-center text-gray-400 italic">
+                                Loading invoices from server backend file storage...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Hidden Printing Shell Layer Structure -->
+    <div id="receiptPrintArea" class="hidden"></div>
+    <script src="./assets/js/invoices.js"></script>
+    </body>
+</html>

@@ -1,0 +1,191 @@
+[
+  {
+    "invoiceNo": "INV-22584102",
+    "timestamp": "22/05/2026, 10:15:32 AM",
+    "customerPhone": "9876543210",
+    "customerName": "Rohan Sharma",
+    "items": [
+      {
+        "sku": "ELEC-HD-001",
+        "name": "External Hard Drive 2TB",
+        "price": 64.99,
+        "gstRate": 18,
+        "qty": 1
+      },
+      {
+        "sku": "OFF-NB-013",
+        "name": "A4 Ruled Notebook",
+        "price": 1.99,
+        "gstRate": 18,
+        "qty": 3
+      }
+    ],
+    "subtotal": 70.96,
+    "tax": 12.77,
+    "grandTotal": 83.73,
+    "loyaltyPointsAwarded": 0
+  },
+  {
+    "invoiceNo": "INV-33948122",
+    "timestamp": "22/05/2026, 11:42:05 AM",
+    "customerPhone": "9123456789",
+    "customerName": "Priya Patel",
+    "items": [
+      {
+        "sku": "GROC-CC-003",
+        "name": "Cold Press Coconut Oil",
+        "price": 12.50,
+        "gstRate": 5,
+        "qty": 2
+      },
+      {
+        "sku": "GROC-OA-004",
+        "name": "Organic Rolled Oats",
+        "price": 6.20,
+        "gstRate": 5,
+        "qty": 1
+      }
+    ],
+    "subtotal": 31.20,
+    "tax": 1.56,
+    "grandTotal": 32.76,
+    "loyaltyPointsAwarded": 0
+  },
+  {
+    "invoiceNo": "INV-44102938",
+    "timestamp": "22/05/2026, 01:15:44 PM",
+    "customerPhone": "N/A",
+    "customerName": "Walk-in Guest",
+    "items": [
+      {
+        "sku": "ELEC-EB-002",
+        "name": "Wireless Earbuds",
+        "price": 49.99,
+        "gstRate": 18,
+        "qty": 1
+      },
+      {
+        "sku": "BEV-GT-007",
+        "name": "Green Tea Bags",
+        "price": 7.99,
+        "gstRate": 18,
+        "qty": 2
+      }
+    ],
+    "subtotal": 65.97,
+    "tax": 11.87,
+    "grandTotal": 77.84,
+    "loyaltyPointsAwarded": 0
+  },
+  {
+    "invoiceNo": "INV-55829104",
+    "timestamp": "22/05/2026, 02:30:19 PM",
+    "customerPhone": "8877665544",
+    "customerName": "Anand Verma",
+    "items": [
+      {
+        "sku": "HOME-EC-010",
+        "name": "Extension Cord 10m",
+        "price": 15.99,
+        "gstRate": 18,
+        "qty": 1
+      },
+      {
+        "sku": "HOME-LB-009",
+        "name": "LED Light Bulb 9W",
+        "price": 2.50,
+        "gstRate": 18,
+        "qty": 4
+      }
+    ],
+    "subtotal": 25.99,
+    "tax": 4.68,
+    "grandTotal": 30.67,
+    "loyaltyPointsAwarded": 0
+  },
+  {
+    "invoiceNo": "INV-66192840",
+    "timestamp": "22/05/2026, 04:10:11 PM",
+    "customerPhone": "7766554433",
+    "customerName": "Meera Nair",
+    "items": [
+      {
+        "sku": "PHAR-VC-012",
+        "name": "Vitamin C Chewables",
+        "price": 11.50,
+        "gstRate": 5,
+        "qty": 2
+      },
+      {
+        "sku": "PHAR-PM-011",
+        "name": "Paracetamol 500mg",
+        "price": 3.20,
+        "gstRate": 5,
+        "qty": 5
+      }
+    ],
+    "subtotal": 39.00,
+    "tax": 1.95,
+    "grandTotal": 40.95,
+    "loyaltyPointsAwarded": 0
+  },
+  {
+    "invoiceNo": "INV-77049281",
+    "timestamp": "22/05/2026, 06:05:52 PM",
+    "customerPhone": "N/A",
+    "customerName": "Walk-in Guest",
+    "items": [
+      {
+        "sku": "DAIR-BT-006",
+        "name": "Unsalted Butter",
+        "price": 3.75,
+        "gstRate": 12,
+        "qty": 2
+      },
+      {
+        "sku": "DAIR-YG-005",
+        "name": "Greek Yogurt Plain",
+        "price": 4.10,
+        "gstRate": 12,
+        "qty": 3
+      }
+    ],
+    "subtotal": 19.80,
+    "tax": 2.38,
+    "grandTotal": 22.18,
+    "loyaltyPointsAwarded": 0
+  },
+  {
+    "invoiceNo": "INV-88940391",
+    "timestamp": "22/05/2026, 08:22:15 PM",
+    "customerPhone": "9988776655",
+    "customerName": "Vikram Singh",
+    "items": [
+      {
+        "sku": "BEV-OJ-008",
+        "name": "Pure Orange Juice",
+        "price": 5.50,
+        "gstRate": 18,
+        "qty": 2
+      },
+      {
+        "sku": "PROD-BN-015",
+        "name": "Organic Bananas",
+        "price": 2.49,
+        "gstRate": 3,
+        "qty": 2
+      },
+      {
+        "sku": "OFF-GP-014",
+        "name": "Black Gel Pens",
+        "price": 8.50,
+        "gstRate": 18,
+        "qty": 1
+      }
+    ],
+    "subtotal": 24.48,
+    "tax": 3.66,
+    "grandTotal": 28.14,
+    "loyaltyPointsAwarded": 0
+  }
+]

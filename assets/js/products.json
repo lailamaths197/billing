@@ -1,0 +1,259 @@
+
+  [
+    {
+      "sku": "ELEC-HD-001",
+      "name": "External Hard Drive 2TB",
+      "category": "Electronics",
+      "price": 64.99,
+      "unit": "piece",
+      "quantity": 10,
+      "manufacturing_date": "2025-10-14",
+      "expiry_date": null,
+      "minimum_stock": 15,
+      "gst_rate": 18,
+      "supplier": {
+        "id": "SUP-ELEC-01",
+        "name": "Nexus Tech Logistics",
+        "contact_email": "supply@nexustech.com"
+      }
+    },
+    {
+      "sku": "ELEC-EB-002",
+      "name": "Wireless Earbuds",
+      "category": "Electronics",
+      "price": 49.99,
+      "unit": "piece",
+      "quantity": 10,
+      "manufacturing_date": "2026-01-20",
+      "expiry_date": null,
+      "minimum_stock": 20,
+      "gst_rate": 18,
+      "supplier": {
+        "id": "SUP-ELEC-01",
+        "name": "Nexus Tech Logistics",
+        "contact_email": "supply@nexustech.com"
+      }
+    },
+    {
+      "sku": "GROC-CC-003",
+      "name": "Cold Press Coconut Oil",
+      "category": "Grocery",
+      "price": 12.50,
+      "unit": "liter",
+      "quantity": 65,
+      "manufacturing_date": "2026-02-11",
+      "expiry_date": "2027-02-11",
+      "minimum_stock": 10,
+      "gst_rate": 5,
+      "supplier": {
+        "id": "SUP-NAT-02",
+        "name": "PureNature Organics Ltd",
+        "contact_email": "orders@purenature.com"
+      }
+    },
+    {
+      "sku": "GROC-OA-004",
+      "name": "Organic Rolled Oats",
+      "category": "Grocery",
+      "price": 6.20,
+      "unit": "kg",
+      "quantity": 25,
+      "manufacturing_date": "2026-03-05",
+      "expiry_date": "2027-03-05",
+      "minimum_stock": 30,
+      "gst_rate": 5,
+      "supplier": {
+        "id": "SUP-NAT-02",
+        "name": "PureNature Organics Ltd",
+        "contact_email": "orders@purenature.com"
+      }
+    },
+    {
+      "sku": "DAIR-YG-005",
+      "name": "Greek Yogurt Plain",
+      "category": "Dairy",
+      "price": 4.10,
+      "unit": "pack",
+      "quantity": 48,
+      "manufacturing_date": "2026-05-01",
+      "expiry_date": "2026-05-28",
+      "minimum_stock": 12,
+      "gst_rate": 12,
+      "supplier": {
+        "id": "SUP-DAIR-03",
+        "name": "Crestview Dairy Co.",
+        "contact_email": "fulfillment@crestviewdairy.com"
+      }
+    },
+    {
+      "sku": "DAIR-BT-006",
+      "name": "Unsalted Butter",
+      "category": "Dairy",
+      "price": 3.75,
+      "unit": "pack",
+      "quantity": 70,
+      "manufacturing_date": "2026-04-10",
+      "expiry_date": "2026-08-10",
+      "minimum_stock": 15,
+      "gst_rate": 12,
+      "supplier": {
+        "id": "SUP-DAIR-03",
+        "name": "Crestview Dairy Co.",
+        "contact_email": "fulfillment@crestviewdairy.com"
+      }
+    },
+    {
+      "sku": "BEV-GT-007",
+      "name": "Green Tea Bags",
+      "category": "Beverages",
+      "price": 7.99,
+      "unit": "box",
+      "quantity": 100,
+      "manufacturing_date": "2025-11-18",
+      "expiry_date": "2027-11-18",
+      "minimum_stock": 40,
+      "gst_rate": 18,
+      "supplier": {
+        "id": "SUP-BEV-04",
+        "name": "Global Brew Distributing",
+        "contact_email": "sales@globalbrew.com"
+      }
+    },
+    {
+      "sku": "BEV-OJ-008",
+      "name": "Pure Orange Juice",
+      "category": "Beverages",
+      "price": 5.50,
+      "unit": "liter",
+      "quantity": 35,
+      "manufacturing_date": "2026-05-12",
+      "expiry_date": "2026-05-30",
+      "minimum_stock": 10,
+      "gst_rate": 18,
+      "supplier": {
+        "id": "SUP-BEV-04",
+        "name": "Global Brew Distributing",
+        "contact_email": "sales@globalbrew.com"
+      }
+    },
+    {
+      "sku": "HOME-LB-009",
+      "name": "LED Light Bulb 9W",
+      "category": "Home Improvement",
+      "price": 2.50,
+      "unit": "piece",
+      "quantity": 200,
+      "manufacturing_date": "2025-09-01",
+      "expiry_date": null,
+      "minimum_stock": 50,
+      "gst_rate": 18,
+      "supplier": {
+        "id": "SUP-HOME-05",
+        "name": "Apex Hardware Wholesale",
+        "contact_email": "b2b@apexhardware.com"
+      }
+    },
+    {
+      "sku": "HOME-EC-010",
+      "name": "Extension Cord 10m",
+      "category": "Home Improvement",
+      "price": 15.99,
+      "unit": "piece",
+      "quantity": 45,
+      "manufacturing_date": "2025-07-22",
+      "expiry_date": null,
+      "minimum_stock": 8,
+      "gst_rate": 18,
+      "supplier": {
+        "id": "SUP-HOME-05",
+        "name": "Apex Hardware Wholesale",
+        "contact_email": "b2b@apexhardware.com"
+      }
+    },
+    {
+      "sku": "PHAR-PM-011",
+      "name": "Paracetamol 500mg",
+      "category": "Pharmaceuticals",
+      "price": 3.20,
+      "unit": "box",
+      "quantity": 180,
+      "manufacturing_date": "2026-01-10",
+      "expiry_date": "2029-01-10",
+      "minimum_stock": 35,
+      "gst_rate": 5,
+      "supplier": {
+        "id": "SUP-MED-06",
+        "name": "MedVantage Pharma Inc",
+        "contact_email": "logistics@medvantage.com"
+      }
+    },
+    {
+      "sku": "PHAR-VC-012",
+      "name": "Vitamin C Chewables",
+      "category": "Pharmaceuticals",
+      "price": 11.50,
+      "unit": "bottle",
+      "quantity": 75,
+      "manufacturing_date": "2025-12-15",
+      "expiry_date": "2027-12-15",
+      "minimum_stock": 15,
+      "gst_rate": 5,
+      "supplier": {
+        "id": "SUP-MED-06",
+        "name": "MedVantage Pharma Inc",
+        "contact_email": "logistics@medvantage.com"
+      }
+    },
+    {
+      "sku": "OFF-NB-013",
+      "name": "A4 Ruled Notebook",
+      "category": "Office Supplies",
+      "price": 1.99,
+      "unit": "piece",
+      "quantity": 400,
+      "manufacturing_date": "2025-08-05",
+      "expiry_date": null,
+      "minimum_stock": 100,
+      "gst_rate": 18,
+      "supplier": {
+        "id": "SUP-OFF-07",
+        "name": "Beacon Stationers Supply",
+        "contact_email": "corporate@beaconstationers.com"
+      }
+    },
+    {
+      "sku": "OFF-GP-014",
+      "name": "Black Gel Pens",
+      "category": "Office Supplies",
+      "price": 8.50,
+      "unit": "pack",
+      "quantity": 150,
+      "manufacturing_date": "2025-10-30",
+      "expiry_date": null,
+      "minimum_stock": 25,
+      "gst_rate": 18,
+      "supplier": {
+        "id": "SUP-OFF-07",
+        "name": "Beacon Stationers Supply",
+        "contact_email": "corporate@beaconstationers.com"
+      }
+    },
+    {
+      "sku": "PROD-BN-015",
+      "name": "Organic Bananas",
+      "category": "Produce",
+      "price": 2.49,
+      "unit": "kg",
+      "quantity": 80,
+      "manufacturing_date": "2026-05-13",
+      "expiry_date": "2026-05-20",
+      "minimum_stock": 20,
+      "gst_rate": 3,
+      "supplier": {
+        "id": "SUP-NAT-02",
+        "name": "PureNature Organics Ltd",
+        "contact_email": "orders@purenature.com"
+      }
+    }
+  ]
+
